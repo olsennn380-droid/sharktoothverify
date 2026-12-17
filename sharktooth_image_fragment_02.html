@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHARKTOOTH // IMAGE RECONSTRUCTION</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; padding: 24px 14px;
+    background: radial-gradient(circle at 50% 0%, #1b302b 0, #090d0c 55%, #050606 100%);
+    color: #d8e5dc; font-family: "Courier New", monospace;
+    display: flex; justify-content: center; align-items: flex-start;
+  }
+  main { width: min(100%, 540px); }
+  .stamp { color: #7da58c; letter-spacing: .22em; font-size: 11px; text-align: center; }
+  h1 { text-align: center; font-size: clamp(22px, 6vw, 32px); letter-spacing: .12em; margin: 12px 0 6px; }
+  .sub { text-align: center; color: #8da397; font-size: 12px; line-height: 1.6; margin-bottom: 20px; }
+  .panel { border: 1px solid #426052; background: #0a1210dd; padding: 14px; box-shadow: 0 0 28px #0009; }
+  #board {
+    width: 100%; aspect-ratio: 1; display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 3px; background: #263b31; padding: 3px; touch-action: manipulation;
+  }
+  .tile {
+    border: 1px solid #668272; padding: 0; margin: 0; min-width: 0;
+    background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSN4D7YNWrLw83Ch2HrmAN0KhWiNpdE1oa2OJ-l-NY43eZtcGcf2fnnMw&s=10");
+    background-size: 300% 300%; cursor: pointer; position: relative; aspect-ratio: 1;
+  }
+  .tile.selected { outline: 3px solid #d2bd72; outline-offset: -3px; filter: brightness(1.25); }
+  .tile:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+  .controls { display: flex; gap: 10px; margin-top: 14px; }
+  button.action {
+    flex: 1; padding: 12px 8px; color: #dce9df; background: #15251e;
+    border: 1px solid #668272; font: bold 12px "Courier New", monospace; letter-spacing: .08em;
+  }
+  button.action:active { background: #294536; }
+  #status { min-height: 42px; margin: 14px 2px 0; color: #b4c8ba; font-size: 12px; line-height: 1.6; text-align: center; }
+  .foot { color: #5f7769; text-align: center; font-size: 10px; margin-top: 15px; letter-spacing: .12em; }
+</style>
+</head>
+<body>
+<main>
+  <div class="stamp">SHARKTOOTH ISLAND // EVIDENCE RECOVERY</div>
+  <h1>IMAGE FRAGMENT 02</h1>
+  <div class="sub">The image was recovered in damaged form.<br>Reconstruct it to reveal the evidence.</div>
+  <section class="panel">
+    <div id="board" aria-label="Image reconstruction puzzle"></div>
+    <div class="controls">
+      <button class="action" id="reset">SHUFFLE AGAIN</button>
+      <button class="action" id="hint">HOW TO SOLVE</button>
+    </div>
+    <div id="status" aria-live="polite">Select one fragment, then select another to swap them. Put all nine fragments in the correct positions.</div>
+  </section>
+  <div class="foot">ARCHIVE COPY // ACCESS LOGGED</div>
+</main>
+<script>
+const board = document.getElementById('board');
+const status = document.getElementById('status');
+let order = [], first = null, moves = 0;
+function shuffle() {
+  order = [...Array(9).keys()];
+  do {
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+  } while (order.every((v, i) => v === i));
+  first = null; moves = 0; render();
+  status.textContent = 'Fragments scrambled. Select two pieces to swap them.';
+}
+function render() {
+  board.innerHTML = '';
+  order.forEach((piece, slot) => {
+    const tile = document.createElement('button');
+    tile.className = 'tile' + (first === slot ? ' selected' : '');
+    tile.type = 'button';
+    tile.setAttribute('aria-label', 'Fragment ' + (piece + 1));
+    const row = Math.floor(piece / 3), col = piece % 3;
+    tile.style.backgroundPosition = `${col * 50}% ${row * 50}%`;
+    tile.addEventListener('click', () => choose(slot));
+    board.appendChild(tile);
+  });
+}
+function choose(slot) {
+  if (first === null) {
+    first = slot; render();
+    status.textContent = 'Fragment selected. Now choose the fragment to swap it with.';
+    return;
+  }
+  if (first === slot) {
+    first = null; render();
+    status.textContent = 'Selection cleared.';
+    return;
+  }
+  [order[first], order[slot]] = [order[slot], order[first]];
+  first = null; moves++; render();
+  if (order.every((v, i) => v === i)) {
+    status.textContent = `IMAGE RESTORED. ${moves} swaps used. Evidence recovered.`;
+  } else {
+    const correct = order.filter((v, i) => v === i).length;
+    status.textContent = `${moves} swaps • ${correct}/9 fragments in the correct position.`;
+  }
+}
+document.getElementById('reset').addEventListener('click', shuffle);
+document.getElementById('hint').addEventListener('click', () => {
+  status.textContent = 'Tap one square, then another. They will trade places. Keep going until the full image is restored.';
+});
+const img = new Image();
+img.src = 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSN4D7YNWrLw83Ch2HrmAN0KhWiNpdE1oa2OJ-l-NY43eZtcGcf2fnnMw&s=10';
+img.onerror = () => status.textContent = 'Image could not load. Check the image link or replace it with a direct image URL.';
+shuffle();
+</script>
+</body>
+</html>
