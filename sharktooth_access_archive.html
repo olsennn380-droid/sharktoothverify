@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHARKTOOTH // ACCESS ARCHIVE</title>
+<style>
+:root{--bg:#080d10;--panel:#101a1e;--line:#294047;--ink:#d7e4df;--muted:#78918b;--green:#8cffb0;--amber:#e8bd72;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#14272a 0,#080d10 55%);color:var(--ink);font:15px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;min-height:100vh}
+main{max-width:850px;margin:0 auto;padding:28px 18px 60px}.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px;letter-spacing:.12em}
+h1{font-size:clamp(25px,6vw,44px);letter-spacing:.08em;margin:28px 0 4px;color:var(--green);text-shadow:0 0 18px #5aff9b44}
+.sub{color:var(--amber);letter-spacing:.12em;font-size:12px}.warning{border:1px solid #755d35;background:#241d12;padding:12px 14px;margin:22px 0;color:#e8d4ad}
+.panel{border:1px solid var(--line);background:#0d1519ed;padding:20px;margin:16px 0;box-shadow:0 12px 40px #0005}
+h2{font-size:15px;color:var(--green);letter-spacing:.12em;margin:0 0 12px}.small{font-size:12px;color:var(--muted)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#d9e6df;background:#080e11;border:1px solid #1c3035;padding:14px;margin:12px 0}
+input,button{font:inherit;border:1px solid var(--line);background:#071014;color:var(--ink);padding:12px}
+input{width:100%;letter-spacing:.3em;font-size:19px;margin:8px 0}
+button{cursor:pointer;color:var(--green);border-color:#49775d}button:hover{background:#14251d}
+.row{display:flex;gap:9px;flex-wrap:wrap}.row button{flex:1}
+.hidden{display:none}.status{min-height:25px;color:var(--amber);margin-top:10px}.success{color:var(--green)}.fail{color:var(--red)}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+footer{color:#526a66;font-size:11px;text-align:center;margin-top:30px;letter-spacing:.12em}
+.tag{display:inline-block;border:1px solid #35534b;color:var(--green);padding:2px 7px;font-size:11px;margin-right:5px}
+</style>
+</head>
+<body><main>
+<div class="top"><span>LEONIDA FIELD INTELLIGENCE // ARCHIVE NODE 04</span><span>CONNECTION: UNSTABLE</span></div>
+<h1>SHARKTOOTH</h1><div class="sub">SUBLEVEL ACCESS // RECOVERED TRANSMISSION</div>
+<div class="warning"><strong>NOTICE:</strong> This archive was recovered from a damaged field terminal. No direct access instructions remain. Three records are intact. The bunker keypad accepts a six-digit sequence.</div>
+<section class="panel">
+<h2>01 / AUDIO TRANSCRIPT</h2>
+<p>“The old coast guard kept time differently. He said the first mark was the month the storm turned, the second was the day the warning was ignored, and the last was the year the signal went dark.”</p>
+<p class="small">Margin note, written in pencil: <em>“Not American order. Read the date the way the island records it.”</em></p>
+</section>
+<section class="panel">
+<h2>02 / MAINTENANCE SCRAP</h2>
+<p>Three numbers were found scratched into the back of a relay cover. The technician's note survived:</p>
+<pre>THE MONTH IS NOT THE FIRST THING YOU SEE.
+
+A = 1
+B = 2
+C = 3
+...
+Z = 26
+
+ONE LETTER WAS LEFT OUT OF THE RADIO CALLSIGN:
+A  C  D  E  F  G  H  I  J  K  L  M  N  O  P  Q  R  S  T  U  V  W  X  Y  Z</pre>
+<p class="small">The missing letter is not the answer. It tells you which position in the next record to distrust.</p>
+</section>
+<section class="panel">
+<h2>03 / WATCH LOG</h2>
+<p>Four entries were copied from the island watch desk. One is a decoy. Use the damaged callsign clue to identify the bad entry, then read the remaining entries in chronological order.</p>
+<pre>03 / 17 / 2010 — buoy light restored
+01 / 03 / 2017 — generator test logged
+08 / 14 / 2016 — east gate inspected
+11 / 02 / 2018 — radio mast repaired</pre>
+<p class="small">A final note is stamped beneath the log: “The keypad wants the date hidden in the log. Strip away the separators. Six digits. No spaces.”</p>
+</section>
+<section class="panel">
+<h2>04 / KEYPAD INTERFACE</h2>
+<p>Enter the six-digit bunker access sequence.</p>
+<form id="gate">
+<label class="small" for="code">ACCESS CODE</label>
+<input id="code" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="· · · · · ·" aria-label="Six digit access code">
+<div class="row"><button type="submit">SUBMIT SEQUENCE</button><button type="button" id="reset">CLEAR</button></div>
+<div id="status" class="status" aria-live="polite"></div>
+</form>
+<div id="unlocked" class="hidden">
+<hr><h2 class="success">ACCESS ACCEPTED // ARCHIVE UNSEALED</h2>
+<p>The bunker door releases with a heavy mechanical click.</p>
+<pre>WELCOME, FIELD OPERATIVE.
+THE OLD MAN IS EXPECTING YOU.</pre>
+</div>
+</section>
+<div class="small"><span class="tag">LOCAL SIMULATION</span><span class="tag">NO ACCOUNT REQUIRED</span><span class="tag">FIELD COPY 1.7</span></div>
+<footer>IF YOU FOUND THIS TERMINAL, YOU WERE MEANT TO.</footer>
+</main>
+<script>
+const form=document.getElementById('gate'), input=document.getElementById('code'), status=document.getElementById('status'), unlocked=document.getElementById('unlocked');
+form.addEventListener('submit',e=>{e.preventDefault();if(input.value==='010317'){status.textContent='IDENTITY VERIFIED.';status.className='status success';unlocked.classList.remove('hidden');input.disabled=true;form.querySelector('button[type=submit]').disabled=true;}else{status.textContent='ACCESS DENIED. The records do not agree with that sequence.';status.className='status fail';input.select();}});
+document.getElementById('reset').addEventListener('click',()=>{input.value='';status.textContent='';status.className='status';unlocked.classList.add('hidden');input.disabled=false;form.querySelector('button[type=submit]').disabled=false;});
+input.addEventListener('input',()=>{input.value=input.value.replace(/\D/g,'').slice(0,6)});
+</script></body></html>
