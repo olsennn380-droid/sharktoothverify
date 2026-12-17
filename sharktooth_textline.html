@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FIELD LINE // SECURE MESSAGING</title>
+<style>
+:root{color-scheme:dark;--bg:#080d10;--panel:#101a1e;--line:#294047;--green:#8cffb0;--muted:#82938e;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#17302d,#080d10 60%);color:#dce8e2;font:15px ui-monospace,Consolas,monospace;min-height:100vh;display:grid;place-items:center;padding:18px}
+.phone{width:min(100%,410px);height:min(780px,92vh);min-height:600px;border:1px solid #3a5550;border-radius:28px;background:#0b1215;box-shadow:0 25px 80px #000a;display:flex;flex-direction:column;overflow:hidden}
+.status{padding:12px 20px;display:flex;justify-content:space-between;color:var(--muted);font-size:11px;border-bottom:1px solid #1e3034}
+.head{padding:18px;text-align:center;border-bottom:1px solid var(--line);background:#101a1e}
+.avatar{width:42px;height:42px;border:1px solid #47735a;border-radius:50%;display:grid;place-items:center;margin:0 auto 8px;color:var(--green);font-size:20px}
+.name{color:var(--green);letter-spacing:.12em;font-size:13px}.number{color:var(--muted);font-size:11px;margin-top:4px}
+.chat{flex:1;padding:18px 14px;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.notice{text-align:center;color:#72827d;font-size:10px;line-height:1.6;margin:5px 0 12px}
+.bubble{max-width:86%;padding:12px 14px;border:1px solid var(--line);background:#142126;border-radius:14px 14px 14px 3px;line-height:1.5;font-size:13px}
+.bubble.out{align-self:flex-end;background:#163023;border-color:#315d42;border-radius:14px 14px 3px 14px}
+.time{font-size:9px;color:#82938e;margin-top:6px;text-align:right}
+.composer{border-top:1px solid var(--line);padding:13px;display:flex;gap:8px;background:#0e171a}
+input{min-width:0;flex:1;background:#071014;border:1px solid #35504b;border-radius:20px;padding:12px 15px;color:#e3eee8;font:15px ui-monospace,monospace;outline:none}
+button{border:1px solid #47735a;background:#183324;color:var(--green);border-radius:20px;padding:0 16px;font:12px ui-monospace,monospace;cursor:pointer}
+button:disabled{opacity:.5}.foot{text-align:center;padding:0 12px 12px;color:#586b65;font-size:9px;letter-spacing:.1em}
+</style></head>
+<body><div class="phone">
+<div class="status"><span>● SECURE SIGNAL</span><span>ENCRYPTED // 04</span></div>
+<header class="head"><div class="avatar">⌁</div><div class="name">SHARKTOOTH ACCESS</div><div class="number">UNKNOWN NUMBER · FIELD LINE 01</div></header>
+<div class="chat" id="chat" aria-live="polite">
+<div class="notice">SECURE CHANNEL ESTABLISHED<br>MESSAGES MAY BE MONITORED</div>
+<div class="bubble">Identify yourself. Send the six-digit access sequence recovered from the island records.<div class="time">SYSTEM · NOW</div></div>
+</div>
+<form class="composer" id="form"><input id="msg" maxlength="80" autocomplete="off" placeholder="Text message..." aria-label="Text message"><button id="send" type="submit">SEND</button></form>
+<div class="foot">LEONIDA FIELD NETWORK · DO NOT SHARE THIS CHANNEL</div>
+</div>
+<script>
+const chat=document.getElementById('chat'),form=document.getElementById('form'),input=document.getElementById('msg'),send=document.getElementById('send');
+function bubble(text,out=false){const b=document.createElement('div');b.className='bubble'+(out?' out':'');b.append(document.createTextNode(text));const t=document.createElement('div');t.className='time';t.textContent=out?'YOU · NOW':'SHARKTOOTH ACCESS · NOW';b.append(t);chat.append(b);chat.scrollTop=chat.scrollHeight}
+form.addEventListener('submit',e=>{e.preventDefault();const value=input.value.trim();if(!value)return;bubble(value,true);input.value='';input.disabled=true;send.disabled=true;setTimeout(()=>{if(value==='010317'){bubble('CODE CONFIRMED. ACCESS VERIFIED. Proceed to the bunker. The old man is waiting.');}else{bubble('ACCESS DENIED. Incorrect sequence. Recheck the recovered records and try again.');}input.disabled=false;send.disabled=false;input.focus()},350)});
+</script></body></html>
